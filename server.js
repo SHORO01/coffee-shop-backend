@@ -12,11 +12,14 @@ const bcrypt = require("bcryptjs");
 
 const Stripe = require("stripe");
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  console.warn("⚠️ STRIPE_SECRET_KEY is missing in .env");
+const STRIPE_KEY = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY;
+
+if (!STRIPE_KEY) {
+  console.error("❌ Stripe key not found in Railway env");
+  process.exit(1);
 }
 
-const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
+const stripe = new Stripe(STRIPE_KEY);
 
 const app = express();
 const PORT = process.env.PORT || 3001;
